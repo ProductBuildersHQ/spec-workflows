@@ -1,4 +1,4 @@
-# spec-workflows
+# Spec Workflows
 
 Workflow rules, templates, and rubrics for AI-assisted specification creation.
 
