@@ -1,0 +1,158 @@
+# OpportunitySpec Evaluation Rubric
+# Used to evaluate 12-Box Opportunity Specifications
+
+name: OpportunitySpec Evaluation Rubric
+version: "1.0"
+spec_type: opportunity-spec
+
+passing_threshold: 7.0
+critical_findings_allowed: 0
+high_findings_allowed: 0
+
+categories:
+  - name: Discovery Clarity
+    weight: 0.20
+    description: Quality of problem and solution discovery (Boxes 1-3)
+    criteria:
+      - id: users-problem
+        name: Users & Problem (Box 1)
+        description: Target users and problem clearly identified
+        scoring:
+          pass: Specific users with quantified problem frequency and severity
+          partial: Users and problem stated but not quantified
+          fail: Users or problem unclear
+      - id: current-solutions
+        name: Current Solutions (Box 2)
+        description: How users solve this today
+        scoring:
+          pass: Alternatives analyzed with adoption rates and weaknesses
+          partial: Alternatives listed but not analyzed
+          fail: Current solutions not addressed
+      - id: solution-ideas
+        name: Solution Ideas (Box 3)
+        description: Proposed solution approach
+        scoring:
+          pass: Clear solution with alternatives considered and rationale
+          partial: Solution described but alternatives not considered
+          fail: Solution unclear or missing
+
+  - name: Value Proposition
+    weight: 0.25
+    description: Clarity of value for users and business (Boxes 4-6)
+    criteria:
+      - id: user-value
+        name: User Value (Box 4)
+        description: Value to users is clear and measurable
+        scoring:
+          pass: Specific value with measurement method and expected outcome
+          partial: Value stated but not measurable
+          fail: User value unclear
+      - id: business-value
+        name: Business Value (Box 5)
+        description: Business impact is quantified
+        scoring:
+          pass: Revenue/cost impact with timeline and assumptions
+          partial: Business value mentioned but not quantified
+          fail: No business value analysis
+      - id: competitive-edge
+        name: Competitive Edge (Box 6)
+        description: Why we're best suited to pursue this
+        scoring:
+          pass: Specific advantages with defensibility assessment
+          partial: Advantages mentioned but not defensible
+          fail: No competitive edge identified
+
+  - name: Market & Timing
+    weight: 0.20
+    description: Market positioning and go-to-market (Boxes 7-9)
+    criteria:
+      - id: market-timing
+        name: Market & Timing (Box 7)
+        description: Market definition and timing rationale
+        scoring:
+          pass: Market sized with clear "why now" rationale
+          partial: Market mentioned but timing unclear
+          fail: No market or timing analysis
+      - id: go-to-market
+        name: Go-to-Market (Box 8)
+        description: How we'll reach users
+        scoring:
+          pass: Specific channels with strategy and expected impact
+          partial: Channels mentioned but strategy unclear
+          fail: No GTM strategy
+      - id: success-metrics
+        name: Success Metrics (Box 9)
+        description: How success will be measured
+        scoring:
+          pass: Leading and lagging indicators with targets
+          partial: Metrics mentioned but incomplete
+          fail: No success metrics
+
+  - name: Validation Readiness
+    weight: 0.20
+    description: Requirements, risks, and decision quality (Boxes 10-12)
+    criteria:
+      - id: critical-requirements
+        name: Critical Requirements (Box 10)
+        description: What must be true for success
+        scoring:
+          pass: Requirements listed with validation status and method
+          partial: Requirements listed but validation unclear
+          fail: Critical requirements not identified
+      - id: risks-assumptions
+        name: Risks & Assumptions (Box 11)
+        description: Risks and assumptions identified
+        scoring:
+          pass: Assumptions with confidence levels and validation plans
+          partial: Risks/assumptions listed but not prioritized
+          fail: No risk/assumption analysis
+      - id: recommendation
+        name: Recommendation (Box 12)
+        description: Clear go/no-go recommendation
+        scoring:
+          pass: Clear decision with rationale based on evidence
+          partial: Recommendation made but rationale weak
+          fail: No recommendation or unclear decision
+
+  - name: Document Quality
+    weight: 0.15
+    description: Overall coherence and completeness
+    criteria:
+      - id: coherence
+        name: Coherence
+        description: All 12 boxes tell a consistent story
+        scoring:
+          pass: Clear narrative flow from problem to recommendation
+          partial: Some inconsistencies between boxes
+          fail: Boxes contradict each other
+      - id: completeness
+        name: Completeness
+        description: All boxes are substantively completed
+        scoring:
+          pass: All 12 boxes completed with meaningful content
+          partial: Some boxes incomplete or thin
+          fail: Multiple boxes missing or empty
+      - id: actionability
+        name: Actionability
+        description: Clear next steps based on recommendation
+        scoring:
+          pass: Specific next steps with owners and timeline
+          partial: Next steps mentioned but vague
+          fail: No clear path forward
+
+findings_templates:
+  critical:
+    - "No recommendation in Box 12 - decision not made"
+    - "Users and problem not defined - cannot evaluate opportunity"
+    - "No success metrics - cannot measure if opportunity is realized"
+  high:
+    - "Business value not quantified - cannot assess ROI"
+    - "Risks and assumptions not identified - blind spots in evaluation"
+    - "Critical requirements unclear - may miss key dependencies"
+  medium:
+    - "Competitive edge not defensible"
+    - "Go-to-market strategy incomplete"
+    - "Timing rationale weak"
+  low:
+    - "Some boxes could use more detail"
+    - "Consider adding RICE score for prioritization"

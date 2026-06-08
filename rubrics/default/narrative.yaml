@@ -1,0 +1,157 @@
+# Narrative (6-Pager) Evaluation Rubric
+
+name: Narrative Evaluation Rubric
+version: "1.0"
+spec_type: narrative
+
+passing_threshold: 7.0
+critical_findings_allowed: 0
+high_findings_allowed: 0
+
+categories:
+  - name: Problem & Customer
+    weight: 0.25
+    description: Quality of problem definition and customer focus
+    criteria:
+      - id: customer-focus
+        name: Customer Focus
+        description: Customer perspective is central
+        scoring:
+          pass: Customer pain is vivid, specific, and emotionally resonant
+          partial: Customer mentioned but not central
+          fail: Product-centric rather than customer-centric
+      - id: problem-clarity
+        name: Problem Clarity
+        description: Problem is clear and compelling
+        scoring:
+          pass: Reader understands the problem deeply
+          partial: Problem stated but not compelling
+          fail: Problem unclear
+      - id: current-state
+        name: Current State
+        description: Current state and workarounds described
+        scoring:
+          pass: Clear picture of how customers suffer today
+          partial: Current state mentioned briefly
+          fail: Current state not addressed
+
+  - name: Solution & Approach
+    weight: 0.25
+    description: Quality of solution presentation
+    criteria:
+      - id: solution-clarity
+        name: Solution Clarity
+        description: Solution is clear and understandable
+        scoring:
+          pass: Non-technical stakeholder can understand the solution
+          partial: Solution described but too technical
+          fail: Solution unclear
+      - id: customer-experience
+        name: Customer Experience
+        description: Customer experience with solution is described
+        scoring:
+          pass: Clear before/after showing transformed experience
+          partial: Some experience described
+          fail: No customer experience perspective
+      - id: differentiation
+        name: Differentiation
+        description: Why this approach vs alternatives
+        scoring:
+          pass: Clear rationale for approach with alternatives considered
+          partial: Differentiation mentioned but weak
+          fail: No differentiation
+
+  - name: Business Case
+    weight: 0.20
+    description: Quality of business justification
+    criteria:
+      - id: market-opportunity
+        name: Market Opportunity
+        description: Market size and opportunity clear
+        scoring:
+          pass: TAM/SAM/SOM with credible sources
+          partial: Market mentioned but not sized
+          fail: No market analysis
+      - id: business-model
+        name: Business Model
+        description: Revenue model clear
+        scoring:
+          pass: Clear revenue model with unit economics
+          partial: Revenue mentioned but incomplete
+          fail: No business model
+      - id: success-metrics
+        name: Success Metrics
+        description: How success is measured
+        scoring:
+          pass: Clear metrics with targets and timelines
+          partial: Metrics mentioned but incomplete
+          fail: No success metrics
+
+  - name: Risks & Roadmap
+    weight: 0.20
+    description: Quality of risk analysis and planning
+    criteria:
+      - id: risk-analysis
+        name: Risk Analysis
+        description: Key risks identified
+        scoring:
+          pass: Risks with likelihood, impact, and mitigation
+          partial: Risks listed but not analyzed
+          fail: No risk analysis
+      - id: roadmap
+        name: Roadmap
+        description: Path to delivery clear
+        scoring:
+          pass: Phased roadmap with milestones and resources
+          partial: Timeline mentioned but incomplete
+          fail: No roadmap
+      - id: ask
+        name: Clear Ask
+        description: What's being requested is clear
+        scoring:
+          pass: Specific ask with decision criteria
+          partial: Ask mentioned but vague
+          fail: No clear ask
+
+  - name: Document Quality
+    weight: 0.10
+    description: Writing quality and structure
+    criteria:
+      - id: narrative-flow
+        name: Narrative Flow
+        description: Story flows logically
+        scoring:
+          pass: Compelling narrative that builds to conclusion
+          partial: Logical but not compelling
+          fail: Disjointed narrative
+      - id: length
+        name: Appropriate Length
+        description: 6-page target met
+        scoring:
+          pass: 5-7 pages, appropriate detail
+          partial: Significantly over/under length
+          fail: Way too long or too short
+      - id: accessibility
+        name: Accessibility
+        description: Readable by non-experts
+        scoring:
+          pass: Any stakeholder can understand
+          partial: Some jargon or complexity
+          fail: Too technical for audience
+
+findings_templates:
+  critical:
+    - "Customer problem not compelling - stakeholders won't buy in"
+    - "No clear ask - stakeholders don't know what to decide"
+    - "Business case missing - cannot justify investment"
+  high:
+    - "Solution unclear - stakeholders can't evaluate"
+    - "No risk analysis - blind to potential problems"
+    - "No roadmap - cannot assess feasibility"
+  medium:
+    - "Narrative flow could be improved"
+    - "Market sizing incomplete"
+    - "Metrics not measurable"
+  low:
+    - "Could be more concise"
+    - "Some sections need more detail"

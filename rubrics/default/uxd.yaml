@@ -1,0 +1,150 @@
+# UXD Evaluation Rubric
+
+name: UXD Evaluation Rubric
+version: "1.0"
+spec_type: uxd
+
+passing_threshold: 7.0
+critical_findings_allowed: 0
+high_findings_allowed: 0
+
+categories:
+  - name: User Journeys
+    weight: 0.25
+    description: Quality of user journey definitions
+    criteria:
+      - id: journey-coverage
+        name: Journey Coverage
+        description: All key user journeys documented
+        scoring:
+          pass: All primary and secondary journeys with edge cases
+          partial: Primary journeys covered, gaps in secondary
+          fail: Key journeys missing
+      - id: journey-clarity
+        name: Journey Clarity
+        description: Steps are clear and actionable
+        scoring:
+          pass: Each step clearly defined with expected outcome
+          partial: Steps defined but some ambiguity
+          fail: Steps unclear
+      - id: error-flows
+        name: Error Flows
+        description: Error and recovery paths defined
+        scoring:
+          pass: All error states with recovery actions
+          partial: Some error handling defined
+          fail: Error flows not addressed
+
+  - name: Information Architecture
+    weight: 0.15
+    description: Organization and navigation
+    criteria:
+      - id: navigation
+        name: Navigation Structure
+        description: Clear navigation hierarchy
+        scoring:
+          pass: Intuitive navigation with clear hierarchy
+          partial: Navigation defined but has issues
+          fail: Navigation unclear
+      - id: content-hierarchy
+        name: Content Hierarchy
+        description: Content prioritized appropriately
+        scoring:
+          pass: Clear primary, secondary, tertiary content
+          partial: Some hierarchy but inconsistent
+          fail: No clear hierarchy
+
+  - name: Screen Design
+    weight: 0.25
+    description: Quality of screen/view specifications
+    criteria:
+      - id: screen-coverage
+        name: Screen Coverage
+        description: All needed screens defined
+        scoring:
+          pass: All screens with layout and elements
+          partial: Key screens covered, some missing
+          fail: Major screens missing
+      - id: screen-states
+        name: Screen States
+        description: All states defined (empty, loading, error)
+        scoring:
+          pass: All states for all screens defined
+          partial: Some states missing
+          fail: States not addressed
+      - id: interaction-patterns
+        name: Interaction Patterns
+        description: Consistent interaction patterns
+        scoring:
+          pass: Patterns defined and consistently applied
+          partial: Some patterns defined
+          fail: No consistent patterns
+
+  - name: Accessibility
+    weight: 0.20
+    description: Accessibility considerations
+    criteria:
+      - id: wcag-compliance
+        name: WCAG Compliance
+        description: Meets accessibility standards
+        scoring:
+          pass: WCAG AA compliance addressed throughout
+          partial: Some accessibility considered
+          fail: Accessibility not addressed
+      - id: keyboard-nav
+        name: Keyboard Navigation
+        description: Keyboard accessibility defined
+        scoring:
+          pass: Full keyboard navigation with focus management
+          partial: Some keyboard consideration
+          fail: Keyboard nav not addressed
+      - id: screen-reader
+        name: Screen Reader Support
+        description: Screen reader compatibility
+        scoring:
+          pass: Semantic structure, ARIA, alt text defined
+          partial: Some screen reader support
+          fail: Not addressed
+
+  - name: Document Quality
+    weight: 0.15
+    description: Overall document completeness
+    criteria:
+      - id: implementability
+        name: Implementability
+        description: Engineers can build from this
+        scoring:
+          pass: Clear specs, no guesswork needed
+          partial: Some gaps to fill
+          fail: Too vague to implement
+      - id: design-tokens
+        name: Design Tokens
+        description: Colors, typography, spacing defined
+        scoring:
+          pass: Complete design token specification
+          partial: Partial token definition
+          fail: No design tokens
+      - id: responsive
+        name: Responsive Design
+        description: Breakpoints and mobile addressed
+        scoring:
+          pass: All breakpoints with layout changes
+          partial: Some responsive consideration
+          fail: Responsive not addressed
+
+findings_templates:
+  critical:
+    - "Key user journeys not defined - cannot implement"
+    - "Screens not specified - nothing to build"
+    - "Accessibility not addressed - compliance risk"
+  high:
+    - "Error states not defined - poor user experience risk"
+    - "Navigation unclear - users will get lost"
+    - "Keyboard accessibility missing - excludes users"
+  medium:
+    - "Some screen states missing"
+    - "Design tokens incomplete"
+    - "Responsive breakpoints unclear"
+  low:
+    - "Could add more interaction detail"
+    - "Animation guidelines would help"

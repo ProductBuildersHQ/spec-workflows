@@ -1,0 +1,158 @@
+# PRD Evaluation Rubric
+# Used to evaluate Product Requirements Documents
+
+name: PRD Evaluation Rubric
+version: "1.0"
+spec_type: prd
+
+passing_threshold: 7.0
+critical_findings_allowed: 0
+high_findings_allowed: 0
+
+categories:
+  - name: Problem Definition
+    weight: 0.20
+    description: Clarity and specificity of the problem being solved
+    criteria:
+      - id: problem-clarity
+        name: Problem Clarity
+        description: Problem statement is clear, specific, and measurable
+        scoring:
+          pass: Problem is clearly stated with specific user impact and measurable scope
+          partial: Problem is stated but lacks specificity or measurability
+          fail: Problem is vague, generic, or missing
+      - id: problem-evidence
+        name: Problem Evidence
+        description: Problem is supported by data or research
+        scoring:
+          pass: Multiple data points or research citations support the problem
+          partial: Some evidence provided but limited
+          fail: No evidence or purely anecdotal
+      - id: target-users
+        name: Target Users
+        description: Target users are clearly identified
+        scoring:
+          pass: Specific user segments with characteristics defined
+          partial: Users mentioned but not well-defined
+          fail: Target users unclear or missing
+
+  - name: User Stories
+    weight: 0.25
+    description: Quality of user stories and acceptance criteria
+    criteria:
+      - id: invest-criteria
+        name: INVEST Criteria
+        description: User stories follow INVEST criteria
+        scoring:
+          pass: Stories are Independent, Negotiable, Valuable, Estimable, Small, Testable
+          partial: Stories meet some INVEST criteria
+          fail: Stories don't follow INVEST pattern
+      - id: acceptance-criteria
+        name: Acceptance Criteria
+        description: Each story has clear acceptance criteria
+        scoring:
+          pass: All stories have specific, testable acceptance criteria
+          partial: Some stories lack acceptance criteria
+          fail: Acceptance criteria missing or vague
+      - id: priority
+        name: Prioritization
+        description: Stories are prioritized (MoSCoW or similar)
+        scoring:
+          pass: Clear prioritization with rationale
+          partial: Prioritization present but rationale unclear
+          fail: No prioritization
+
+  - name: Requirements Completeness
+    weight: 0.25
+    description: Coverage of functional and non-functional requirements
+    criteria:
+      - id: functional-coverage
+        name: Functional Coverage
+        description: All key functionality is specified
+        scoring:
+          pass: Comprehensive functional requirements covering all features
+          partial: Major functionality covered, some gaps
+          fail: Significant functional gaps
+      - id: nfr-coverage
+        name: Non-Functional Requirements
+        description: Performance, security, scalability addressed
+        scoring:
+          pass: NFRs clearly specified with targets
+          partial: Some NFRs mentioned, lacks specificity
+          fail: NFRs missing or not addressed
+      - id: edge-cases
+        name: Edge Cases
+        description: Edge cases and error states considered
+        scoring:
+          pass: Edge cases enumerated with expected behavior
+          partial: Some edge cases mentioned
+          fail: Edge cases not considered
+      - id: out-of-scope
+        name: Out of Scope
+        description: What's NOT included is explicitly stated
+        scoring:
+          pass: Clear out-of-scope section with rationale
+          partial: Out of scope mentioned but incomplete
+          fail: No out of scope defined
+
+  - name: Success Metrics
+    weight: 0.15
+    description: Measurable success criteria
+    criteria:
+      - id: metrics-defined
+        name: Metrics Defined
+        description: Success metrics are specified
+        scoring:
+          pass: Clear metrics with baseline, target, and timeline
+          partial: Metrics mentioned but incomplete
+          fail: No success metrics
+      - id: metrics-measurable
+        name: Metrics Measurable
+        description: Metrics can actually be measured
+        scoring:
+          pass: Measurement method specified for each metric
+          partial: Some metrics lack measurement method
+          fail: Metrics not measurable
+
+  - name: Document Quality
+    weight: 0.15
+    description: Overall document structure and clarity
+    criteria:
+      - id: structure
+        name: Structure
+        description: Document is well-organized
+        scoring:
+          pass: Clear sections, logical flow, easy to navigate
+          partial: Some organizational issues
+          fail: Poorly organized, hard to follow
+      - id: clarity
+        name: Clarity
+        description: Writing is clear and unambiguous
+        scoring:
+          pass: No ambiguous language, clear requirements
+          partial: Some ambiguity present
+          fail: Significant ambiguity
+      - id: completeness
+        name: Completeness
+        description: All template sections are addressed
+        scoring:
+          pass: All sections complete or explicitly marked N/A
+          partial: Some sections incomplete
+          fail: Major sections missing
+
+findings_templates:
+  critical:
+    - "Missing problem statement - cannot proceed without clear problem definition"
+    - "No user stories defined - requirements are not actionable"
+    - "No success metrics - cannot measure if requirements are met"
+  high:
+    - "User stories lack acceptance criteria - not testable"
+    - "Non-functional requirements not addressed - security/performance risks"
+    - "Target users not defined - unclear who we're building for"
+  medium:
+    - "Edge cases not considered - may miss important scenarios"
+    - "Prioritization unclear - difficult to plan work"
+    - "Out of scope not defined - scope creep risk"
+  low:
+    - "Document structure could be improved"
+    - "Some sections could use more detail"

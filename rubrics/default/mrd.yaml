@@ -1,0 +1,144 @@
+# MRD Evaluation Rubric
+# Used to evaluate Market Requirements Documents
+
+name: MRD Evaluation Rubric
+version: "1.0"
+spec_type: mrd
+
+passing_threshold: 7.0
+critical_findings_allowed: 0
+high_findings_allowed: 0
+
+categories:
+  - name: Market Problem
+    weight: 0.25
+    description: Quality of market problem definition
+    criteria:
+      - id: problem-statement
+        name: Problem Statement
+        description: Market problem is clearly articulated
+        scoring:
+          pass: Clear problem statement with scope, impact, and affected audience
+          partial: Problem stated but lacks specificity
+          fail: Problem unclear or missing
+      - id: problem-evidence
+        name: Problem Evidence
+        description: Problem is supported by market data
+        scoring:
+          pass: Multiple credible data sources cited
+          partial: Limited evidence provided
+          fail: No evidence or unsupported claims
+      - id: current-alternatives
+        name: Current Alternatives
+        description: How the market solves this today
+        scoring:
+          pass: Comprehensive analysis of alternatives with strengths/weaknesses
+          partial: Alternatives mentioned but not analyzed
+          fail: Current alternatives not addressed
+
+  - name: Target Audience
+    weight: 0.20
+    description: Definition of target market and audience
+    criteria:
+      - id: primary-audience
+        name: Primary Audience
+        description: Primary target audience is defined
+        scoring:
+          pass: Specific segment with demographics, behaviors, needs
+          partial: Audience mentioned but not well-defined
+          fail: Target audience unclear
+      - id: market-size
+        name: Market Size
+        description: TAM/SAM/SOM analysis
+        scoring:
+          pass: TAM, SAM, SOM with sources and methodology
+          partial: Market size mentioned but incomplete
+          fail: No market sizing
+      - id: segmentation
+        name: Segmentation
+        description: Market segments identified
+        scoring:
+          pass: Clear segmentation with prioritization rationale
+          partial: Segments mentioned but not prioritized
+          fail: No segmentation
+
+  - name: Business Goals
+    weight: 0.20
+    description: Business objectives and alignment
+    criteria:
+      - id: strategic-alignment
+        name: Strategic Alignment
+        description: Alignment with company strategy
+        scoring:
+          pass: Clear connection to company strategy with rationale
+          partial: Alignment mentioned but not explained
+          fail: No strategic alignment discussed
+      - id: objectives
+        name: Business Objectives
+        description: Clear business objectives defined
+        scoring:
+          pass: SMART objectives with metrics and timelines
+          partial: Objectives stated but not measurable
+          fail: No clear objectives
+      - id: revenue-model
+        name: Revenue Model
+        description: How this generates revenue
+        scoring:
+          pass: Clear revenue model with unit economics
+          partial: Revenue model mentioned but incomplete
+          fail: No revenue model
+
+  - name: Competitive Landscape
+    weight: 0.20
+    description: Competitive analysis
+    criteria:
+      - id: competitor-analysis
+        name: Competitor Analysis
+        description: Direct and indirect competitors analyzed
+        scoring:
+          pass: Comprehensive competitor matrix with strengths/weaknesses
+          partial: Competitors listed but not analyzed
+          fail: No competitor analysis
+      - id: differentiation
+        name: Differentiation
+        description: Clear differentiation strategy
+        scoring:
+          pass: Specific, defensible differentiators identified
+          partial: Differentiation mentioned but weak
+          fail: No differentiation strategy
+
+  - name: Success Metrics
+    weight: 0.15
+    description: How success will be measured
+    criteria:
+      - id: kpis
+        name: KPIs Defined
+        description: Key performance indicators specified
+        scoring:
+          pass: Clear KPIs with baseline, target, and measurement method
+          partial: KPIs mentioned but incomplete
+          fail: No KPIs defined
+      - id: success-criteria
+        name: Success Criteria
+        description: What success looks like at milestones
+        scoring:
+          pass: Clear criteria for 3/6/12 month milestones
+          partial: Some milestones defined
+          fail: No success criteria
+
+findings_templates:
+  critical:
+    - "Market problem not defined - cannot assess opportunity"
+    - "No target audience - unclear who the market is"
+    - "No business objectives - unclear why we should pursue this"
+  high:
+    - "No market sizing - cannot assess opportunity scale"
+    - "No competitive analysis - may be entering crowded market blindly"
+    - "No differentiation strategy - may not be competitive"
+  medium:
+    - "Revenue model incomplete - business viability unclear"
+    - "Success metrics not measurable"
+    - "Strategic alignment not explained"
+  low:
+    - "Could use more market data"
+    - "Competitor analysis could be deeper"

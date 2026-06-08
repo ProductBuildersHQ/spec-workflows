@@ -1,0 +1,177 @@
+# TRD Evaluation Rubric
+# Used to evaluate Technical Requirements Documents
+
+name: TRD Evaluation Rubric
+version: "1.0"
+spec_type: trd
+
+passing_threshold: 7.0
+critical_findings_allowed: 0
+high_findings_allowed: 0
+
+categories:
+  - name: Architecture Clarity
+    weight: 0.25
+    description: Quality of architecture design
+    criteria:
+      - id: system-context
+        name: System Context
+        description: System's place in broader architecture
+        scoring:
+          pass: Clear context diagram with all integrations
+          partial: Context described but incomplete
+          fail: System context unclear
+      - id: component-design
+        name: Component Design
+        description: Components clearly defined
+        scoring:
+          pass: All components with responsibilities, interfaces, dependencies
+          partial: Components listed but details missing
+          fail: Component design unclear
+      - id: architecture-rationale
+        name: Architecture Rationale
+        description: Why this architecture was chosen
+        scoring:
+          pass: Alternatives considered with clear rationale
+          partial: Architecture described but rationale weak
+          fail: No rationale provided
+
+  - name: API Design
+    weight: 0.20
+    description: Quality of API specifications
+    criteria:
+      - id: api-completeness
+        name: API Completeness
+        description: All endpoints documented
+        scoring:
+          pass: All endpoints with request/response schemas and examples
+          partial: Endpoints listed but incomplete specs
+          fail: API documentation missing
+      - id: api-consistency
+        name: API Consistency
+        description: Consistent API patterns
+        scoring:
+          pass: RESTful conventions, consistent naming, versioning
+          partial: Some inconsistencies
+          fail: No consistent patterns
+      - id: error-handling
+        name: Error Handling
+        description: Error responses defined
+        scoring:
+          pass: Error codes, messages, and recovery documented
+          partial: Some error handling defined
+          fail: Error handling not addressed
+
+  - name: Data Design
+    weight: 0.15
+    description: Data models and storage
+    criteria:
+      - id: data-models
+        name: Data Models
+        description: Entity definitions and relationships
+        scoring:
+          pass: Complete ERD with all fields, types, constraints
+          partial: Models described but incomplete
+          fail: Data models missing
+      - id: data-integrity
+        name: Data Integrity
+        description: Constraints and validation
+        scoring:
+          pass: Indexes, constraints, validation rules defined
+          partial: Some constraints mentioned
+          fail: Data integrity not addressed
+      - id: data-migration
+        name: Data Migration
+        description: Migration strategy for changes
+        scoring:
+          pass: Migration approach with rollback plan
+          partial: Migration mentioned but incomplete
+          fail: No migration strategy
+
+  - name: Security
+    weight: 0.20
+    description: Security design
+    criteria:
+      - id: authentication
+        name: Authentication
+        description: Auth mechanism defined
+        scoring:
+          pass: Auth method with token handling, refresh, expiration
+          partial: Auth mentioned but details missing
+          fail: Authentication not addressed
+      - id: authorization
+        name: Authorization
+        description: Permission model defined
+        scoring:
+          pass: Roles, permissions, access control documented
+          partial: Authorization mentioned but incomplete
+          fail: Authorization not addressed
+      - id: data-protection
+        name: Data Protection
+        description: Sensitive data handling
+        scoring:
+          pass: Encryption, PII handling, compliance addressed
+          partial: Some protection mentioned
+          fail: Data protection not addressed
+      - id: security-threats
+        name: Security Threats
+        description: OWASP and threat considerations
+        scoring:
+          pass: Key threats identified with mitigations
+          partial: Some threats considered
+          fail: Security threats not analyzed
+
+  - name: Performance & Scalability
+    weight: 0.10
+    description: Performance requirements and scaling
+    criteria:
+      - id: performance-targets
+        name: Performance Targets
+        description: Latency, throughput targets
+        scoring:
+          pass: p50/p99 latency, throughput targets with SLOs
+          partial: Targets mentioned but incomplete
+          fail: No performance targets
+      - id: scalability
+        name: Scalability Approach
+        description: How system scales
+        scoring:
+          pass: Horizontal/vertical scaling with bottleneck analysis
+          partial: Scaling mentioned but not detailed
+          fail: Scalability not addressed
+
+  - name: Document Quality
+    weight: 0.10
+    description: Overall document quality
+    criteria:
+      - id: completeness
+        name: Completeness
+        description: All sections addressed
+        scoring:
+          pass: All sections complete
+          partial: Some sections thin
+          fail: Major sections missing
+      - id: implementability
+        name: Implementability
+        description: Engineers can implement from this doc
+        scoring:
+          pass: Clear enough to implement without major questions
+          partial: Some gaps engineers would need to clarify
+          fail: Too vague to implement
+
+findings_templates:
+  critical:
+    - "Authentication not addressed - security risk"
+    - "No data models - cannot implement"
+    - "API not documented - cannot integrate"
+  high:
+    - "Authorization model missing - access control unclear"
+    - "Data protection not addressed - compliance risk"
+    - "Performance targets undefined - may not meet requirements"
+  medium:
+    - "Error handling incomplete"
+    - "Migration strategy missing"
+    - "Scalability not fully addressed"
+  low:
+    - "Could add more API examples"
+    - "Architecture diagrams could be clearer"
