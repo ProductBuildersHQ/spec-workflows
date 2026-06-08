@@ -1,0 +1,77 @@
+# Extension Configuration
+#
+# This file configures an organization-specific extension to spec-workflows.
+# Copy this directory and customize for your organization.
+
+# Extension name (used in --extension flag)
+name: _example
+
+# Human-readable description
+description: Example extension showing customization options
+
+# Base workflow to extend
+base:
+  # Which workflow methodology to extend
+  workflow: aws-working-backwards
+  # Which level: "product" or "feature"
+  level: product
+
+# Override default templates with organization-specific versions
+# Templates in this extension's templates/ directory will replace defaults
+overrides:
+  templates:
+    # List spec types to override
+    # - prd      # Use extensions/_example/templates/prd.md
+    # - trd      # Use extensions/_example/templates/trd.md
+    []
+
+  rubrics:
+    # List spec types to override
+    # - prd      # Use extensions/_example/rubrics/prd.yaml
+    []
+
+# Additional rules to enforce during workflow execution
+# These are loaded alongside the base workflow rules
+rules:
+  # - constraints.md           # Organization constraints
+  # - security-requirements.md # Security policies
+  # - compliance.md            # Compliance requirements
+  []
+
+# Additional spec types required beyond base workflow
+# These specs must be created before reconciliation
+required_specs:
+  # - security-review    # Custom security review spec
+  # - compliance-check   # Custom compliance spec
+  []
+
+# Customize workflow phases
+phases:
+  # Add gates (approval requirements) to specific phases
+  gates:
+    # - prd      # Require approval after PRD
+    # - trd      # Require approval after TRD
+    []
+
+  # Skip phases (not recommended, use with caution)
+  skip:
+    []
+
+# Metadata for extension discovery and documentation
+metadata:
+  # Organization name
+  organization: Example Organization
+
+  # Maintainer contact
+  maintainer: team@example.com
+
+  # Version of this extension
+  version: "1.0.0"
+
+  # Minimum spec-workflows version required
+  min_spec_workflows_version: "0.1.0"
+
+  # Tags for discovery
+  tags:
+    - example
+    - template
